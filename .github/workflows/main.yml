@@ -1,21 +1,27 @@
 name: Sproochentest watch
 
+# GitHub's own cron is unreliable for small repos (runs are often skipped
+# for hours). So each run stays alive for ~5h45m, checks every 15 minutes,
+# and then starts the next run itself. The schedule below is only a backup
+# that restarts the chain if it ever breaks.
+
 on:
   schedule:
-    - cron: "*/15 * * * *"   # every 15 minutes (GitHub may delay runs a bit)
-  workflow_dispatch:          # "Run workflow" button for manual runs
+    - cron: "7 */3 * * *"     # backup restart every 3 hours
+  workflow_dispatch:          # "Run workflow" button; also used for self-restart
 
 permissions:
-  contents: write             # needed to save state.json back to the repo
+  contents: write             # save state.json back to the repo
+  actions: write              # let the run start the next run
 
 concurrency:
   group: sproochentest-watch
-  cancel-in-progress: false
+  cancel-in-progress: false   # never kill the running loop; extra triggers just wait
 
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v5
 
@@ -27,20 +33,31 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Check Sproochentest page
+      - name: Check every 15 minutes
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           INL_LOGIN: ${{ secrets.INL_LOGIN }}
           INL_PASSWORD: ${{ secrets.INL_PASSWORD }}
-        run: python checker.py
-
-      - name: Save state
         run: |
-          if [ -n "$(git status --porcelain state.json)" ]; then
-            git config user.name "sproochentest-bot"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add state.json
-            git commit -m "Update state"
-            git push
-          fi
+          git config user.name "sproochentest-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$((SECONDS + 5*3600 + 30*60))
+          while true; do
+            echo "--- check at $(date -u +%H:%M) UTC"
+            python checker.py || echo "checker crashed, will retry next round"
+            if [ -n "$(git status --porcelain state.json)" ]; then
+              git add state.json
+              git commit -q -m "Update state"
+              git pull -q --rebase -X theirs || git rebase --abort || true
+              git push -q || echo "push failed, will retry next round"
+            fi
+            if [ $SECONDS -ge $end ]; then break; fi
+            sleep 900
+          done
+
+      - name: Start the next run
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run main.yml --ref "${{ github.ref_name }}" --repo "${{ github.repository }}"
