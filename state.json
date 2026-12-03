@@ -72,8 +72,8 @@
       "text": "2027-05-18-De1 Vun 10:00 bis 12:00 Auer INLL Glacis 18/05/2027 18/05/2027 02/12/2026 Registration closed"
     },
     "2027-05-18-De2": {
-      "status": "closed",
-      "text": "2027-05-18-De2 vun 14:00 bis 16:00 Auer INLL Glacis 18/05/2027 18/05/2027 10/12/2026 Sold Out"
+      "status": "unknown",
+      "text": "2027-05-18-De2 vun 14:00 bis 16:00 Auer INLL Glacis 18/05/2027 18/05/2027 10/12/2026 Enroll"
     },
     "2027-05-24-Me": {
       "status": "closed",
