@@ -1,31 +1,27 @@
 {
   "fails": 0,
-  "last_heartbeat": "2026-12-06",
+  "last_heartbeat": "2026-12-07",
   "mode": "login",
   "sessions": {
     "2027-01-20-Me": {
       "status": "closed",
       "text": "2027-01-20-Me vun 12:00 bis 16:00 Auer INLL Glacis 20/01/2027 20/01/2027 02/12/2026 Registration closed"
     },
+    "2027-02-01-Me": {
+      "status": "closed",
+      "text": "2027-02-01-Me vun 09:00 bis 16:00 Auer INLL Glacis 01/02/2027 01/02/2027 07/12/2026 Sold Out"
+    },
     "2027-02-16-De": {
       "status": "closed",
-      "text": "2027-02-16-De vun 09:00 bis 16:00 Auer INLL Glacis 16/02/2027 16/02/2027 01/12/2026 Registration closed"
+      "text": "2027-02-16-De vun 09:00 bis 16:00 Auer INLL Glacis 16/02/2027 16/02/2027 07/12/2026 Sold Out"
     },
     "2027-02-17-Me1": {
       "status": "closed",
-      "text": "2027-02-17-Me1 vun 09:00 bis 16:00 Auer INLL Glacis 17/02/2027 17/02/2027 01/12/2026 Registration closed"
-    },
-    "2027-02-23-De2": {
-      "status": "closed",
-      "text": "2027-02-23-De2 vun 14:00 bis 16:00 Auer INLL Glacis 23/02/2027 23/02/2027 10/12/2026 Sold Out"
+      "text": "2027-02-17-Me1 vun 09:00 bis 16:00 Auer INLL Glacis 17/02/2027 17/02/2027 07/12/2026 Sold Out"
     },
     "2027-03-09-De1": {
       "status": "closed",
       "text": "2027-03-09-De1 Vun 10:00 bis 12:00 Auer INLL Glacis 09/03/2027 09/03/2027 02/12/2026 Registration closed"
-    },
-    "2027-03-23-De2": {
-      "status": "closed",
-      "text": "2027-03-23-De2 vun 14:00 bis 16:00 Auer INLL Glacis 23/03/2027 23/03/2027 10/12/2026 Sold Out"
     },
     "2027-04-13-De2": {
       "status": "closed",
@@ -43,9 +39,9 @@
       "status": "closed",
       "text": "2027-04-28-Me vun 12:00 bis 16:00 Auer INLL Glacis 28/04/2027 28/04/2027 01/12/2026 Registration closed"
     },
-    "2027-05-11-De2": {
+    "2027-05-11-De(Belval)": {
       "status": "closed",
-      "text": "2027-05-11-De2 vun 14:00 bis 16:00 Auer INLL Glacis 11/05/2027 11/05/2027 10/12/2026 Sold Out"
+      "text": "2027-05-11-De (Belval) vun 14:00 bis 16:00 Auer INLL Belval 11/05/2027 11/05/2027 07/12/2026 Sold Out"
     },
     "2027-05-13-Do": {
       "status": "closed",
