@@ -11,10 +11,6 @@
       "status": "closed",
       "text": "2027-01-20-Me vun 12:00 bis 16:00 Auer INLL Glacis 20/01/2027 20/01/2027 02/12/2026 Registration closed"
     },
-    "2027-02-01-Me": {
-      "status": "closed",
-      "text": "2027-02-01-Me vun 09:00 bis 16:00 Auer INLL Glacis 01/02/2027 01/02/2027 07/12/2026 Sold Out"
-    },
     "2027-02-16-De": {
       "status": "closed",
       "text": "2027-02-16-De vun 09:00 bis 16:00 Auer INLL Glacis 16/02/2027 16/02/2027 07/12/2026 Sold Out"
@@ -42,10 +38,6 @@
     "2027-04-28-Me": {
       "status": "closed",
       "text": "2027-04-28-Me vun 12:00 bis 16:00 Auer INLL Glacis 28/04/2027 28/04/2027 01/12/2026 Registration closed"
-    },
-    "2027-05-11-De(Belval)": {
-      "status": "closed",
-      "text": "2027-05-11-De (Belval) vun 14:00 bis 16:00 Auer INLL Belval 11/05/2027 11/05/2027 07/12/2026 Sold Out"
     },
     "2027-05-13-Do": {
       "status": "closed",
