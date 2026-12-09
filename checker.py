@@ -99,12 +99,12 @@ def login(s: requests.Session, user: str, password: str) -> bool:
     return logged_in
 
 
-def fetch_page() -> tuple[str, str]:
-    """Returns (html, mode) where mode is 'login' or 'anon'."""
+def fetch_page() -> tuple[str, str, requests.Session]:
+    """Returns (html, mode, session) where mode is 'login' or 'anon'."""
     if os.environ.get("HTML_FILE"):
         return Path(os.environ["HTML_FILE"]).read_text(encoding="utf-8"), os.environ.get(
             "TEST_MODE", "anon"
-        )
+        ), make_session()
 
     s = make_session()
     mode = "anon"
@@ -122,7 +122,7 @@ def fetch_page() -> tuple[str, str]:
 
     r = s.get(PAGE_URL, timeout=30)
     r.raise_for_status()
-    return r.text, mode
+    return r.text, mode, s
 
 
 # --------------------------------------------------------------------------- #
@@ -247,6 +247,7 @@ def open_list(sessions: dict) -> str:
 
 
 LINK = f'\n\n👉 <a href="{PAGE_URL}">Открыть страницу записи</a>'
+SELECTION_LINK = f'\n\n👉 <a href="{BASE_URL}/my/exam/selection">Открыть My exam selection</a>'
 
 
 # --------------------------------------------------------------------------- #
@@ -302,12 +303,42 @@ def diff_and_notify(old: dict, new: dict) -> None:
         send("ℹ️ Sproochentest, мелкие изменения:\n\n" + "\n\n".join(quiet) + LINK, silent=True)
 
 
+def auto_enroll(state: dict, old: dict, new: dict, page_html: str, http) -> None:
+    """Enroll automatically in the first session that has just become open."""
+    if os.environ.get("AUTO_ENROLL", "1") != "1" or state.get("enrolled"):
+        return
+    attempted = state.setdefault("enroll_attempts", [])
+    for key in sorted(new):
+        if new[key]["status"] != "open" or old.get(key, {}).get("status") == "open":
+            continue
+        if key in attempted:
+            continue
+        attempted.append(key)
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from enroll import try_enroll  # local import: only needed here
+
+        ok, report = try_enroll(http, page_html, key)
+        if ok:
+            state["enrolled"] = key
+            send(
+                f"✅ <b>Записал на {esc(key)}!</b>\n\n<i>{esc(report)}</i>\n\n"
+                "Теперь оплатите взнос в «My exam selection» до указанного срока, "
+                "иначе запись аннулируют." + SELECTION_LINK
+            )
+        else:
+            send(
+                f"❌ <b>Не смог записать на {esc(key)} автоматически.</b> Записывайтесь вручную, быстро!"
+                f"\n\n<i>{esc(report)}</i>" + LINK
+            )
+        return  # one attempt per run
+
+
 def main() -> int:
     state = load_state()
     now = now_local()
 
     try:
-        page_html, mode = fetch_page()
+        page_html, mode, http = fetch_page()
         sessions = parse_sessions(page_html)
         if not sessions:
             raise RuntimeError("на странице не найдено ни одной сессии (изменилась вёрстка?)")
@@ -339,6 +370,11 @@ def main() -> int:
         )
     else:
         diff_and_notify(old, sessions)
+        if mode == "login":
+            try:
+                auto_enroll(state, old, sessions, page_html, http)
+            except Exception as e:  # noqa: BLE001
+                send(f"❌ Сбой автозаписи: {esc(str(e))}" + LINK)
 
     state["sessions"] = sessions
     state["mode"] = mode

@@ -19,7 +19,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
 
@@ -37,14 +37,17 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           INL_LOGIN: ${{ secrets.INL_LOGIN }}
           INL_PASSWORD: ${{ secrets.INL_PASSWORD }}
+          DOC_KEY: ${{ secrets.DOC_KEY }}   # decrypts docs/*.pdf.enc for auto-enroll
+          AUTO_ENROLL: "1"                  # set to "0" to only notify
         run: python checker.py
 
       - name: Save state
         run: |
-          if [ -n "$(git status --porcelain state.json)" ]; then
+          if [ -n "$(git status --porcelain state.json recon/enroll)" ]; then
             git config user.name "sproochentest-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add state.json
+            [ -d recon/enroll ] && git add recon/enroll
             git commit -q -m "Update state"
             git pull -q --rebase -X theirs || git rebase --abort || true
             git push -q
