@@ -3,10 +3,6 @@
   "last_heartbeat": "2026-12-09",
   "mode": "login",
   "sessions": {
-    "2027-01-26-De2": {
-      "status": "closed",
-      "text": "2027-01-26-De2 vun 14:00 bis 16:00 Auer INLL Glacis 26/01/2027 26/01/2027 30/09/2026 Registration closed"
-    },
     "2027-02-02-De": {
       "status": "closed",
       "text": "2027-02-02-De vun 09:00 bis 16:00 Auer INLL Glacis 02/02/2027 02/02/2027 07/12/2026 Registration closed"
@@ -23,9 +19,17 @@
       "status": "closed",
       "text": "2027-04-13-De2 vun 14:00 bis 16:00 Auer INLL Glacis 13/04/2027 13/04/2027 10/12/2026 Sold Out"
     },
+    "2027-04-20-De2": {
+      "status": "closed",
+      "text": "2027-04-20-De2 vun 14:00 bis 16:00 Auer INLL Glacis 20/04/2027 20/04/2027 10/12/2026 Sold Out"
+    },
     "2027-04-21-Me": {
       "status": "closed",
-      "text": "2027-04-21-Me vun 12:00 bis 16:00 Auer INLL Glacis 21/04/2027 21/04/2027 25/11/2026 Registration closed"
+      "text": "2027-04-21-Me vun 12:00 bis 16:00 Auer INLL Glacis 21/04/2027 21/04/2027 10/12/2026 Sold Out"
+    },
+    "2027-04-22-Do": {
+      "status": "closed",
+      "text": "2027-04-22-Do vun 10:00 bis 12:00 Auer INLL Glacis 22/04/2027 22/04/2027 10/12/2026 Sold Out"
     },
     "2027-04-27-De2": {
       "status": "closed",
@@ -33,11 +37,19 @@
     },
     "2027-04-28-Me": {
       "status": "closed",
-      "text": "2027-04-28-Me vun 12:00 bis 16:00 Auer INLL Glacis 28/04/2027 28/04/2027 01/12/2026 Registration closed"
+      "text": "2027-04-28-Me vun 12:00 bis 16:00 Auer INLL Glacis 28/04/2027 28/04/2027 09/12/2026 Registration closed"
+    },
+    "2027-05-11-De2": {
+      "status": "closed",
+      "text": "2027-05-11-De2 vun 14:00 bis 16:00 Auer INLL Glacis 11/05/2027 11/05/2027 10/12/2026 Sold Out"
     },
     "2027-05-13-Do": {
       "status": "closed",
       "text": "2027-05-13-Do vun 10:00 bis 12:00 Auer INLL Glacis 13/05/2027 13/05/2027 27/11/2026 Registration closed"
+    },
+    "2027-05-27-Do": {
+      "status": "closed",
+      "text": "2027-05-27-Do vun 10:00 bis 12:00 Auer INLL Glacis 27/05/2027 27/05/2027 10/12/2026 Sold Out"
     }
   }
 }
