@@ -1,6 +1,6 @@
 {
   "enroll_attempts": [],
-  "fails": 0,
+  "fails": 1,
   "last_heartbeat": "2026-12-10",
   "mode": "login",
   "sessions": {
