@@ -1,0 +1,24 @@
+name: Verify DOC_KEY (one-off)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - name: Decrypt documents and report only size and PDF header
+        env:
+          DOC_KEY: ${{ secrets.DOC_KEY }}
+        run: |
+          [ -n "$DOC_KEY" ] || { echo "DOC_KEY is empty"; exit 1; }
+          for f in docs/passport.pdf.enc docs/residence_permit.pdf.enc; do
+            openssl enc -d -aes-256-cbc -pbkdf2 -in "$f" -pass env:DOC_KEY -out /tmp/out.pdf
+            echo "$f -> $(stat -c %s /tmp/out.pdf) bytes, header: $(head -c 5 /tmp/out.pdf)"
+            rm -f /tmp/out.pdf
+          done
