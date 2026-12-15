@@ -32,21 +32,37 @@
       "status": "unknown",
       "text": "2027-03-18-Do (Belval) vun 12:00 bis 14:00 Auer INLL Belval 18/03/2027 18/03/2027 25/12/2026 Already enrolled"
     },
-    "2027-04-15-Do": {
+    "2027-04-12-Me": {
       "status": "unknown",
-      "text": "2027-04-15-Do vun 10:00 bis 12:00 Auer INLL Glacis 15/04/2027 15/04/2027 17/12/2026 Already enrolled"
+      "text": "2027-04-12-Me vun 09:00 bis 16:00 Auer INLL Glacis 12/04/2027 12/04/2027 15/01/2027 Already enrolled"
+    },
+    "2027-04-15-Do": {
+      "status": "closed",
+      "text": "2027-04-15-Do vun 10:00 bis 12:00 Auer INLL Glacis 15/04/2027 15/04/2027 17/12/2026 Sold Out"
     },
     "2027-04-21-Me": {
-      "status": "unknown",
-      "text": "2027-04-21-Me vun 12:00 bis 16:00 Auer INLL Glacis 21/04/2027 21/04/2027 17/12/2026 Already enrolled"
+      "status": "closed",
+      "text": "2027-04-21-Me vun 12:00 bis 16:00 Auer INLL Glacis 21/04/2027 21/04/2027 17/12/2026 Sold Out"
     },
     "2027-04-28-Me": {
-      "status": "unknown",
-      "text": "2027-04-28-Me vun 12:00 bis 16:00 Auer INLL Glacis 28/04/2027 28/04/2027 17/12/2026 Already enrolled"
+      "status": "closed",
+      "text": "2027-04-28-Me vun 12:00 bis 16:00 Auer INLL Glacis 28/04/2027 28/04/2027 17/12/2026 Sold Out"
     },
     "2027-05-12-Me": {
       "status": "unknown",
       "text": "2027-05-12-Me vun 12:00 bis 16:00 Auer INLL Glacis 12/05/2027 12/05/2027 17/12/2026 Already enrolled"
+    },
+    "2027-05-13-Do": {
+      "status": "unknown",
+      "text": "2027-05-13-Do vun 10:00 bis 12:00 Auer INLL Glacis 13/05/2027 13/05/2027 17/12/2026 Already enrolled"
+    },
+    "2027-05-19-Me": {
+      "status": "unknown",
+      "text": "2027-05-19-Me vun 12:00 bis 16:00 Auer INLL Glacis 19/05/2027 19/05/2027 17/12/2026 Already enrolled"
+    },
+    "2027-05-24-Me": {
+      "status": "unknown",
+      "text": "2027-05-24-Me vun 09:00 bis 16:00 Auer INLL Glacis 24/05/2027 24/05/2027 15/01/2027 Already enrolled"
     }
   }
 }
