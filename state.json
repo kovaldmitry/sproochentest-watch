@@ -25,8 +25,8 @@
       "text": "2027-03-18-Do vun 10:00 bis 12:00 Auer INLL Glacis 18/03/2027 18/03/2027 25/12/2026 Sold Out"
     },
     "2027-03-18-Do(Belval)": {
-      "status": "closed",
-      "text": "2027-03-18-Do (Belval) vun 12:00 bis 14:00 Auer INLL Belval 18/03/2027 18/03/2027 25/12/2026 Sold Out"
+      "status": "unknown",
+      "text": "2027-03-18-Do (Belval) vun 12:00 bis 14:00 Auer INLL Belval 18/03/2027 18/03/2027 25/12/2026 Already enrolled"
     },
     "2027-04-12-Me": {
       "status": "closed",
