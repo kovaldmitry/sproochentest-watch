@@ -55,6 +55,10 @@
     "2027-06-16-Me": {
       "status": "closed",
       "text": "2027-06-16-Me vun 12:00 bis 16:00 Auer INLL Glacis 16/06/2027 16/06/2027 14/12/2026 Registration closed"
+    },
+    "2027-06-17-Do": {
+      "status": "closed",
+      "text": "2027-06-17-Do vun 10:00 bis 12:00 Auer INLL Glacis 17/06/2027 17/06/2027 14/12/2026 Registration closed"
     }
   }
 }
