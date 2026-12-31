@@ -5,8 +5,8 @@
   "mode": "login",
   "sessions": {
     "2027-01-20-Me": {
-      "status": "unknown",
-      "text": "2027-01-20-Me vun 12:00 bis 16:00 Auer INLL Glacis 20/01/2027 20/01/2027 31/12/2026 Already enrolled"
+      "status": "closed",
+      "text": "2027-01-20-Me vun 12:00 bis 16:00 Auer INLL Glacis 20/01/2027 20/01/2027 31/12/2026 Sold Out"
     },
     "2027-01-27-Me": {
       "status": "unknown",
